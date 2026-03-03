@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eval-otel-distributed"
+version = "0.1.0"
+description = "Minimal Braintrust eval + OTEL distributed tracing example with FastAPI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "braintrust[otel]>=0.5.0",
+  "fastapi>=0.115.0",
+  "python-dotenv>=1.0.0",
+  "requests>=2.32.0",
+  "ruff>=0.11.0",
+  "uvicorn>=0.30.0",
+]
+
+[project.scripts]
+run-fastapi-service = "eval_otel_distributed.fastapi_service:main"
+run-braintrust-eval = "eval_otel_distributed.eval_runner:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eval_otel_distributed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
